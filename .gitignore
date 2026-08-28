@@ -1,0 +1,31 @@
+# Generated media and private project material
+*.mp4
+*.mov
+*.mkv
+*.mp3
+*.wav
+*.aiff
+*.aep
+*.prproj
+*.psd
+*.ai
+*.pdf
+*.docx
+*.pptx
+*.xlsx
+*.zip
+*.7z
+
+# Keep only the explicitly approved public demo asset.
+assets/*
+!assets/demo/
+!assets/demo/workflow-demo.gif
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Local tooling
+node_modules/
+__pycache__/
+.env
