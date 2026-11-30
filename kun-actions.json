@@ -51,6 +51,30 @@
       "notes": "Smash cut #046 大音量镜头。双手举起，篮球放在头顶、两手之间。参数见 ARMS_UP。"
     },
     {
+      "id": "base-idle-front",
+      "label": "基础站立·正面",
+      "status": "puppet",
+      "pose": "idle-front",
+      "kit": "src/kun/base",
+      "dirs": ["front"],
+      "frames": 1,
+      "loop": true,
+      "pivot": { "x": 64, "y": 112 },
+      "notes": "简化基础套件的正面站立，不是 Smash cut。零件见 src/kun/base。"
+    },
+    {
+      "id": "base-idle-side",
+      "label": "基础站立·侧面朝右",
+      "status": "puppet",
+      "pose": "idle-side-right",
+      "kit": "src/kun/base",
+      "dirs": ["side-right"],
+      "frames": 1,
+      "loop": true,
+      "pivot": { "x": 64, "y": 112 },
+      "notes": "简化基础套件的侧面站立，脸朝右。朝左用同一套零件 flipX，不另画。"
+    },
+    {
       "id": "idle",
       "label": "站立",
       "status": "legacy-needs-reexport",
