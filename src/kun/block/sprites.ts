@@ -1,5 +1,5 @@
 import type { PartName, Sprite } from "../types";
-import { blank, block, fill, outline, rowsOf } from "./grid";
+import { blank, block, crop, disc, fill, outline, rowsOf } from "./grid";
 
 function sprite(ax: number, ay: number, rows: readonly string[]): Sprite {
   const w = rows[0]?.length ?? 0;
@@ -20,43 +20,48 @@ function sprite(ax: number, ay: number, rows: readonly string[]): Sprite {
  * No blush and no hair highlight ramp. Anchor is the bottom edge.
  */
 function headFrontRows(): string[] {
-  const g = blank(36, 44);
-  fill(g, 4, 2, 28, 20, "6");
-  fill(g, 6, 16, 24, 4, "5");
-  fill(g, 8, 16, 20, 16, "a");
-  fill(g, 11, 21, 3, 3, "0");
-  fill(g, 21, 21, 3, 3, "0");
-  fill(g, 16, 27, 4, 2, "0");
-  fill(g, 14, 29, 8, 4, "d");
-  fill(g, 14, 36, 8, 4, "1");
-  return rowsOf(outline(g, 2));
+  const g = blank(40, 48);
+  disc(g, 20, 16, 16, 14, "6");
+  disc(g, 20, 22, 15, 10, "5");
+  disc(g, 20, 14, 15, 11, "6");
+  disc(g, 20, 28, 11, 11, "a");
+  fill(g, 13, 26, 3, 3, "0");
+  fill(g, 24, 26, 3, 3, "0");
+  fill(g, 18, 32, 4, 2, "0");
+  disc(g, 20, 36, 5, 3.2, "d");
+  fill(g, 16, 40, 8, 4, "1");
+  return rowsOf(crop(outline(g, 2)));
 }
 
 /** Side head facing right. flipX makes it face left. */
 function headSideRows(): string[] {
-  const g = blank(40, 44);
-  fill(g, 2, 2, 24, 22, "6");
-  fill(g, 4, 18, 20, 4, "5");
-  fill(g, 14, 16, 16, 16, "a");
-  fill(g, 20, 21, 3, 3, "0");
-  fill(g, 20, 27, 4, 2, "0");
-  fill(g, 28, 24, 8, 5, "d");
-  fill(g, 14, 34, 8, 6, "1");
-  return rowsOf(outline(g, 2));
+  const g = blank(46, 48);
+  disc(g, 18, 16, 15, 14, "6");
+  disc(g, 14, 24, 12, 10, "5");
+  disc(g, 20, 14, 13, 10, "6");
+  disc(g, 26, 26, 10, 10, "a");
+  fill(g, 28, 24, 3, 3, "0");
+  fill(g, 26, 30, 4, 2, "0");
+  disc(g, 36, 28, 5.5, 3.4, "d");
+  fill(g, 18, 38, 8, 5, "1");
+  return rowsOf(crop(outline(g, 2)));
 }
 
 function bodyFrontRows(): string[] {
-  const g = blank(18, 12);
-  block(g, 0, 0, 18, 12, "1");
-  fill(g, 2, 2, 14, 3, "9");
-  return rowsOf(g);
+  const g = blank(22, 16);
+  disc(g, 11, 8, 10, 7, "2");
+  disc(g, 11, 11, 8, 4, "1");
+  fill(g, 6, 3, 10, 3, "9");
+  return rowsOf(crop(outline(g, 2)));
 }
 
 function bodySideRows(): string[] {
-  const g = blank(14, 12);
-  block(g, 0, 0, 14, 12, "1");
-  fill(g, 8, 2, 4, 3, "9");
-  return rowsOf(g);
+  const g = blank(26, 20);
+  disc(g, 13, 10, 11, 8, "2");
+  disc(g, 13, 13, 9, 5, "1");
+  disc(g, 17, 7, 4, 3, "3");
+  fill(g, 8, 3, 8, 3, "9");
+  return rowsOf(crop(outline(g, 2)));
 }
 
 function armRows(): string[] {
@@ -72,10 +77,11 @@ function legRows(): string[] {
 }
 
 function ballRows(): string[] {
-  const g = blank(14, 14);
-  block(g, 0, 0, 14, 14, "d");
-  fill(g, 3, 6, 8, 2, "e");
-  return rowsOf(g);
+  const g = blank(18, 18);
+  disc(g, 9, 9, 7.2, 7.2, "d");
+  disc(g, 9, 11, 5.5, 3.4, "e");
+  fill(g, 4, 8, 10, 2, "e");
+  return rowsOf(crop(outline(g, 2)));
 }
 
 function bottomAnchor(rows: string[]): Sprite {
@@ -93,13 +99,21 @@ function bottomAnchor(rows: string[]): Sprite {
   return sprite(Math.round((minX + maxX + 1) / 2), maxY + 1, rows);
 }
 
+function topCenter(rows: string[]): Sprite {
+  return sprite(Math.round(rows[0].length / 2), 0, rows);
+}
+
+function center(rows: string[]): Sprite {
+  return sprite(Math.round(rows[0].length / 2), Math.round(rows.length / 2), rows);
+}
+
 const headFront = bottomAnchor(headFrontRows());
 const headSide = bottomAnchor(headSideRows());
-const bodyFront = sprite(9, 0, bodyFrontRows());
-const bodySide = sprite(7, 0, bodySideRows());
+const bodyFront = topCenter(bodyFrontRows());
+const bodySide = topCenter(bodySideRows());
 const arm = sprite(4, 0, armRows());
 const leg = sprite(5, 0, legRows());
-const ball = sprite(7, 7, ballRows());
+const ball = center(ballRows());
 
 export const BLOCK_SPRITES: Record<PartName, Record<string, Sprite>> = {
   head: { front: headFront, side: headSide, default: headFront },

@@ -12,6 +12,17 @@ export function fill(grid: string[][], x: number, y: number, w: number, h: numbe
   }
 }
 
+/** Filled ellipse. rx/ry are radii in pixels. */
+export function disc(grid: string[][], cx: number, cy: number, rx: number, ry: number, ch: string) {
+  for (let y = 0; y < grid.length; y++) {
+    for (let x = 0; x < grid[0].length; x++) {
+      const dx = (x + 0.5 - cx) / rx;
+      const dy = (y + 0.5 - cy) / ry;
+      if (dx * dx + dy * dy <= 1) grid[y][x] = ch;
+    }
+  }
+}
+
 /** Solid mass with a 2px near-black outline. */
 export function block(grid: string[][], x: number, y: number, w: number, h: number, fillColor: string) {
   fill(grid, x, y, w, h, "0");
@@ -37,6 +48,26 @@ export function outline(grid: string[][], thickness = 2): string[][] {
     current = next;
   }
   return current;
+}
+
+/** Drop empty margins so the top row is the top of the mass. */
+export function crop(grid: string[][]): string[][] {
+  let minX = grid[0].length;
+  let minY = grid.length;
+  let maxX = -1;
+  let maxY = -1;
+  for (let y = 0; y < grid.length; y++) {
+    for (let x = 0; x < grid[0].length; x++) {
+      if (grid[y][x] === ".") continue;
+      minX = Math.min(minX, x);
+      minY = Math.min(minY, y);
+      maxX = Math.max(maxX, x);
+      maxY = Math.max(maxY, y);
+    }
+  }
+  const out: string[][] = [];
+  for (let y = minY; y <= maxY; y++) out.push(grid[y].slice(minX, maxX + 1));
+  return out;
 }
 
 export function rowsOf(grid: string[][]): string[] {
