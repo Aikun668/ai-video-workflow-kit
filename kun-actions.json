@@ -37,7 +37,7 @@
       "frames": 1,
       "loop": false,
       "pivot": { "x": 64, "y": 64, "note": "体态大变，用身体中心；头朝左" },
-      "notes": "Smash cut #046 安静镜头。零件参数见 src/kun/poses.ts 的 SLEEP。飘字 z 由镜头画，不画进木偶。"
+      "notes": "Smash cut #046 安静镜头。用 head/side 与 body/side，不把正面零件转 90 度。参数见 src/kun/poses.ts 的 SLEEP。飘字 z 由镜头画。"
     },
     {
       "id": "arms-up",

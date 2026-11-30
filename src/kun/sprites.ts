@@ -64,6 +64,41 @@ function ballSprite(): Sprite {
   return { w, h, ax: 7.5, ay: 7.5, pixels };
 }
 
+// Side-left head for sleep. Drawn in profile, face to the left, eye already closed.
+// Not a rotated front head: the hair keeps the side-view volume. Neck is the bottom edge.
+const headSide = edgeOutline(
+  sprite(17, 28, [
+    ".............777777...............",
+    "...........7777777777.............",
+    ".........77666666666677...........",
+    "........76655555555555667.........",
+    ".......6655555555555555556........",
+    "......655555555555555555556.......",
+    "......6555544444444455555556......",
+    ".....65555..........555555556.....",
+    "....6555.aaaaaaaaaaa.55555556.....",
+    "...655.aaaaaaaaaaaaaaa.5555556....",
+    "...65.aaaaaaaaaaaaaaaaa.555556....",
+    "..65.aaaaaa0000000aaaaaa.55556....",
+    "..5.aaaaaaaa0aaa0aaaaaaa.55556....",
+    "..5.aaaaaaa0000000aaaaaaa.5556....",
+    "...aaaaaaaaaaaaaaaaaaaaaa.5556....",
+    "...aaaaaaaaafffaaaaaaaaaa.556.....",
+    "....aaaaaaaaffffaaaaaaaa.5556.....",
+    "....aaaaaaaaaaaaaaaaaaa.55556.....",
+    ".....555aaaaaaaaaaaaa.5555556.....",
+    "......6555aaaaaaaaaa55555556......",
+    ".......65555555555555555556.......",
+    "........666555555555555566........",
+    ".........6666555555555566.........",
+    "..........066666666666660.........",
+    "...........0666666666660..........",
+    "............000000000000..........",
+    ".............0000000000...........",
+    "..............00000000............",
+  ]),
+);
+
 // Front head, neck joint at the bottom edge. Glasses, blush, silver hair.
 // Anchor (16, 26) is the bottom-centre edge so the neck meets the body.
 const headFront = edgeOutline(
@@ -115,6 +150,27 @@ const bodyFront = sprite(8, 0, Array.from({ length: 34 }, (_, y) => {
   return row.join("");
 }));
 
+// Horizontal side torso for sleep. Thicker than the front jacket's width,
+// so lying down does not collapse into a bar. Anchor is the body centre.
+const bodySide = sprite(21, 12, Array.from({ length: 24 }, (_, y) => {
+  let row = "";
+  for (let x = 0; x < 42; x++) {
+    const dx = (x + 0.5 - 21) / 20;
+    const dy = (y + 0.5 - 12) / 11;
+    const d = dx * dx + dy * dy;
+    if (d > 1) {
+      row += ".";
+      continue;
+    }
+    if (d > 0.72) row += "0";
+    else if (x >= 8 && x <= 13 && y >= 7 && y <= 12) row += "9";
+    else if (dy > 0.35) row += "1";
+    else if (dy < -0.15) row += "3";
+    else row += "2";
+  }
+  return row;
+}));
+
 // Hanging arm, lighter on the left edge. Anchor is the top-centre shoulder.
 const arm = edgeOutline(
   sprite(3, 0, [
@@ -161,8 +217,8 @@ const leg = edgeOutline(
 );
 
 export const SPRITES: Record<PartName, Record<string, Sprite>> = {
-  head: { front: headFront, default: headFront },
-  body: { front: bodyFront, default: bodyFront },
+  head: { front: headFront, side: headSide, default: headFront },
+  body: { front: bodyFront, side: bodySide, default: bodyFront },
   arm: { default: arm },
   leg: { default: leg },
   ball: { default: ballSprite() },

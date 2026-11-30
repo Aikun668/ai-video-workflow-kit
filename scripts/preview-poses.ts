@@ -36,7 +36,9 @@ function pngFromIndices(pixels: Int16Array, w: number, h: number, scale: number)
 function spriteSheet(): PNG {
   const entries: { name: string; sprite: Sprite }[] = [
     { name: "head", sprite: SPRITES.head.front },
+    { name: "head-side", sprite: SPRITES.head.side },
     { name: "body", sprite: SPRITES.body.front },
+    { name: "body-side", sprite: SPRITES.body.side },
     { name: "arm", sprite: SPRITES.arm.default },
     { name: "leg", sprite: SPRITES.leg.default },
     { name: "ball", sprite: SPRITES.ball.default },

@@ -64,6 +64,14 @@ const count = (pixels: Int16Array, color: number) => {
   for (const v of pixels) if (v === color) n += 1;
   return n;
 };
+const sleepHeadPart = SLEEP.parts.find((p) => p.part === "head");
+const sleepBodyPart = SLEEP.parts.find((p) => p.part === "body");
+const armsHead = ARMS_UP.parts.find((p) => p.part === "head");
+const armsBody = ARMS_UP.parts.find((p) => p.part === "body");
+expect(sleepHeadPart?.variant === "side" && Math.abs(sleepHeadPart.rot) < 0.2, "sleep head is the side view, not a quarter-turn");
+expect(sleepBodyPart?.variant === "side" && Math.abs(sleepBodyPart.rot) < 0.2, "sleep body is the side view, not a quarter-turn");
+expect(armsHead?.variant === "front" && armsHead.rot === 0, "arms-up keeps the front head");
+expect(armsBody?.variant === "front" && armsBody.rot === 0, "arms-up keeps the front body");
 expect(count(arms.pixels, 9) > count(sleep.pixels, 9), "sleep closes the eyes (fewer eye-white pixels)");
 expect(count(arms.pixels, 13) > 0 && count(sleep.pixels, 13) > 0, "both poses include the basketball");
 expect(count(arms.pixels, 15) > 0 && count(sleep.pixels, 15) > 0, "both poses keep the blush");

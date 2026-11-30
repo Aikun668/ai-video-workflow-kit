@@ -57,54 +57,28 @@ const armsUpParts: readonly PartPose[] = [
 ];
 
 /**
- * Side-lying, facing the camera, head to the left.
- * Each upright part is turned a quarter-turn counter-clockwise (−π/2),
- * so hair / shoulders / hips point left and feet point right.
- * The jacket's midpoint sits on the body-centre pivot.
+ * Side-lying, head to the left. Head and body are the side viewpoint,
+ * already drawn for this pose (rotation stays near 0). Limbs are the
+ * shared parts, turned so the feet point right and the arms rest on the chest.
  */
-const LAY = -Math.PI / 2;
-const sleepNeckY = SLEEP_PIVOT.y;
-const sleepShoulderX = SLEEP_PIVOT.x - body.h / 2;
-// Neck sits inside the shoulder so the rotated head meets the jacket.
-const sleepNeckX = sleepShoulderX + 8;
+const sideHead = spriteOf("head", "side");
+const sideBody = spriteOf("body", "side");
+const sleepBodyX = SLEEP_PIVOT.x;
+const sleepBodyY = SLEEP_PIVOT.y;
+const sleepHeadX = sleepBodyX - 14;
+// Neck (bottom edge of the side head) tucks into the top of the side body.
+const sleepHeadY = sleepBodyY - sideBody.ay + 8;
+const sleepHipX = sleepBodyX + 16;
 
 const sleepParts: readonly PartPose[] = [
-  {
-    part: "leg",
-    variant: "default",
-    x: sleepShoulderX + body.h - 6,
-    y: sleepNeckY + 4,
-    rot: LAY + 0.12,
-    flipX: false,
-  },
-  {
-    part: "leg",
-    variant: "default",
-    x: sleepShoulderX + body.h - 8,
-    y: sleepNeckY - 2,
-    rot: LAY + 0.02,
-    flipX: true,
-  },
-  { part: "arm", variant: "default", x: sleepShoulderX + 6, y: sleepNeckY + 5, rot: LAY + 0.2, flipX: false },
-  { part: "body", variant: "front", x: sleepShoulderX, y: sleepNeckY, rot: LAY },
-  {
-    part: "head",
-    variant: "front",
-    x: sleepNeckX,
-    y: sleepNeckY,
-    rot: LAY,
-    eyes: "closed",
-  },
-  {
-    part: "arm",
-    variant: "default",
-    x: sleepShoulderX + 16,
-    y: sleepNeckY - 1,
-    rot: LAY + 0.45,
-    flipX: true,
-  },
-  // Basketball hugged against the chest, drawn last so it sits in front.
-  { part: "ball", variant: "default", x: SLEEP_PIVOT.x + 2, y: sleepNeckY + 8, rot: 0.3 },
+  { part: "leg", variant: "default", x: sleepHipX, y: sleepBodyY + 3, rot: -Math.PI / 2 + 0.08, flipX: false },
+  { part: "leg", variant: "default", x: sleepHipX - 2, y: sleepBodyY - 3, rot: -Math.PI / 2 - 0.04, flipX: true },
+  { part: "arm", variant: "default", x: sleepBodyX - 8, y: sleepBodyY + 4, rot: -Math.PI / 2 + 0.35, flipX: false },
+  { part: "body", variant: "side", x: sleepBodyX, y: sleepBodyY, rot: 0 },
+  { part: "head", variant: "side", x: sleepHeadX, y: sleepHeadY, rot: 0 },
+  { part: "arm", variant: "default", x: sleepBodyX + 2, y: sleepBodyY - 2, rot: -Math.PI / 2 + 0.7, flipX: true },
+  // Basketball held on the chest, drawn last.
+  { part: "ball", variant: "default", x: sleepBodyX + 2, y: sleepBodyY + 6, rot: 0.25 },
 ];
 
 export const ARMS_UP: KunPose = {
@@ -143,6 +117,6 @@ export const POSE_LAYOUT = {
   shoulderSpread,
   hipSpread,
   armOut: ARM_OUT,
-  sleepNeck: { x: sleepNeckX, y: sleepNeckY },
-  lay: LAY,
+  sleepHead: { x: sleepHeadX, y: sleepHeadY, variant: "side" as const },
+  sleepBody: { x: sleepBodyX, y: sleepBodyY, variant: "side" as const },
 };
