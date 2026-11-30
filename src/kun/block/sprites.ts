@@ -65,15 +65,23 @@ function bodySideRows(): string[] {
 }
 
 function armRows(): string[] {
-  const g = blank(8, 12);
-  block(g, 0, 0, 8, 12, "1");
-  return rowsOf(g);
+  const g = blank(12, 22);
+  disc(g, 6, 5, 3.6, 4.2, "2");
+  disc(g, 6, 12, 2.8, 6, "2");
+  disc(g, 4.6, 11, 1.5, 4.6, "1");
+  disc(g, 7.6, 6, 1.3, 2, "3");
+  disc(g, 6, 17.2, 2.8, 2.6, "2");
+  return rowsOf(crop(outline(g, 2)));
 }
 
 function legRows(): string[] {
-  const g = blank(10, 18);
-  block(g, 0, 0, 10, 18, "1");
-  return rowsOf(g);
+  const g = blank(16, 26);
+  disc(g, 8, 7, 4.2, 6, "2");
+  disc(g, 8, 15, 3.4, 6.2, "2");
+  disc(g, 6.2, 14, 1.8, 5.2, "1");
+  disc(g, 10, 8, 1.6, 2.4, "3");
+  disc(g, 8, 21.2, 4.8, 3.2, "1");
+  return rowsOf(crop(outline(g, 2)));
 }
 
 function ballRows(): string[] {
@@ -111,8 +119,8 @@ const headFront = bottomAnchor(headFrontRows());
 const headSide = bottomAnchor(headSideRows());
 const bodyFront = topCenter(bodyFrontRows());
 const bodySide = topCenter(bodySideRows());
-const arm = sprite(4, 0, armRows());
-const leg = sprite(5, 0, legRows());
+const arm = topCenter(armRows());
+const leg = topCenter(legRows());
 const ball = center(ballRows());
 
 export const BLOCK_SPRITES: Record<PartName, Record<string, Sprite>> = {
