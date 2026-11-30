@@ -66,8 +66,14 @@ function ballSprite(): Sprite {
 
 // Side-left head for sleep. Drawn in profile, face to the left, eye already closed.
 // Not a rotated front head: the hair keeps the side-view volume. Neck is the bottom edge.
+// Hair is stored one step lighter in the drawing and shifted onto the same stops the
+// front head actually shows: highlight 7→6, light 6→5, mid 5→4, dark 4 stays 4.
+const SIDE_HAIR_DEPTH: Record<string, string> = { "7": "6", "6": "5", "5": "4", "4": "4" };
+function sideHairRows(rows: readonly string[]): string[] {
+  return rows.map((row) => row.replace(/[4567]/g, (ch) => SIDE_HAIR_DEPTH[ch]));
+}
 const headSide = edgeOutline(
-  sprite(17, 28, [
+  sprite(17, 28, sideHairRows([
     ".............777777...............",
     "...........7777777777.............",
     ".........77666666666677...........",
@@ -96,7 +102,7 @@ const headSide = edgeOutline(
     "............000000000000..........",
     ".............0000000000...........",
     "..............00000000............",
-  ]),
+  ])),
 );
 
 // Front head, neck joint at the bottom edge. Glasses, blush, silver hair.
