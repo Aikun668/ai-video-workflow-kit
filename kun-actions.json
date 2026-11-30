@@ -1,0 +1,100 @@
+{
+  "character": "Kun",
+  "specVersion": 1,
+  "canvas": { "w": 128, "h": 128 },
+  "standingHeight": 64,
+  "pivot": { "x": 64, "y": 112, "note": "站立类：脚底中心，地面线 y=112" },
+  "alpha": "binary",
+  "filter": "nearest",
+  "puppet": "src/kun/poses.ts",
+  "palette": [
+    { "id": 0, "hex": "#0C0B0A", "use": "轮廓" },
+    { "id": 1, "hex": "#151211", "use": "深阴影" },
+    { "id": 2, "hex": "#1E1E23", "use": "衣服暗部" },
+    { "id": 3, "hex": "#272428", "use": "衣服" },
+    { "id": 4, "hex": "#A09AA2", "use": "头发暗" },
+    { "id": 5, "hex": "#A9A2A9", "use": "头发中" },
+    { "id": 6, "hex": "#DBD5D9", "use": "头发" },
+    { "id": 7, "hex": "#E5E1E5", "use": "头发高光" },
+    { "id": 8, "hex": "#BDB9BD", "use": "浅灰" },
+    { "id": 9, "hex": "#FDFDFD", "use": "眼白/衣领" },
+    { "id": 10, "hex": "#FCDD6D", "use": "脸" },
+    { "id": 11, "hex": "#DEAD46", "use": "脸暗部" },
+    { "id": 12, "hex": "#F08637", "use": "球亮" },
+    { "id": 13, "hex": "#ED7B34", "use": "球" },
+    { "id": 14, "hex": "#CA6026", "use": "球暗" },
+    { "id": 15, "hex": "#FC2624", "use": "腮红" }
+  ],
+  "naming": "kun_<action>_<dir>_f##.png",
+  "directions": ["front", "3q-right", "side-right", "back-3q-right", "back", "back-3q-left", "side-left", "3q-left"],
+  "actions": [
+    {
+      "id": "sleep",
+      "label": "侧躺睡觉",
+      "status": "puppet",
+      "pose": "sleep",
+      "dirs": ["side-left"],
+      "frames": 1,
+      "loop": false,
+      "pivot": { "x": 64, "y": 64, "note": "体态大变，用身体中心；头朝左" },
+      "notes": "Smash cut #046 安静镜头。用 head/side 与 body/side，不把正面零件转 90 度。参数见 src/kun/poses.ts 的 SLEEP。飘字 z 由镜头画。"
+    },
+    {
+      "id": "arms-up",
+      "label": "双手举起",
+      "status": "puppet",
+      "pose": "arms-up",
+      "dirs": ["front"],
+      "frames": 1,
+      "loop": false,
+      "pivot": { "x": 64, "y": 112 },
+      "notes": "Smash cut #046 大音量镜头。双手举起，篮球放在头顶、两手之间。参数见 ARMS_UP。"
+    },
+    {
+      "id": "base-idle-front",
+      "label": "基础站立·正面",
+      "status": "puppet",
+      "pose": "idle-front",
+      "kit": "src/kun/base",
+      "dirs": ["front"],
+      "frames": 1,
+      "loop": true,
+      "pivot": { "x": 64, "y": 112 },
+      "notes": "简化基础套件的正面站立，不是 Smash cut。零件见 src/kun/base。"
+    },
+    {
+      "id": "base-idle-side",
+      "label": "基础站立·侧面朝右",
+      "status": "puppet",
+      "pose": "idle-side-right",
+      "kit": "src/kun/base",
+      "dirs": ["side-right"],
+      "frames": 1,
+      "loop": true,
+      "pivot": { "x": 64, "y": 112 },
+      "notes": "简化基础套件的侧面站立，脸朝右。朝左用同一套零件 flipX，不另画。"
+    },
+    {
+      "id": "idle",
+      "label": "站立",
+      "status": "legacy-needs-reexport",
+      "dirs": ["front", "3q-right", "side-right", "back-3q-left", "back", "back-3q-right", "side-left", "3q-left"],
+      "frames": 1,
+      "loop": true,
+      "pivot": { "x": 64, "y": 112 },
+      "legacyPath": "基础视角/基础视角_8视角",
+      "notes": "现稿约 160px 高，画布不齐；正脸和左侧两张还是软边。需按 128 画布、64 身高重出。"
+    },
+    {
+      "id": "walk",
+      "label": "走路",
+      "status": "legacy-needs-reexport",
+      "dirs": ["side-right", "side-left"],
+      "frames": 4,
+      "loop": true,
+      "pivot": { "x": 64, "y": 112 },
+      "legacyPath": "移动/走路",
+      "notes": "现稿约 394×444，约为站立的两倍大，且是软边。左向四帧是右向 v2 的水平镜像。需按同一格子重出。"
+    }
+  ]
+}

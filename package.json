@@ -1,0 +1,28 @@
+{
+  "name": "ai-video-workflow-kit",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Kun pixel-part puppet and Motion Prompt #046 Smash cut in Remotion.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:smash": "remotion render src/index.ts SmashCut out/smash-cut-046.mp4 --image-format=png --crf=10",
+    "preview:poses": "tsx scripts/preview-poses.ts",
+    "check:puppet": "tsx scripts/check-puppet.ts"
+  },
+  "license": "CC-BY-4.0",
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.1",
+    "@types/pngjs": "6.0.5",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "pngjs": "7.0.0",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3"
+  }
+}
